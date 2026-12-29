@@ -138,10 +138,12 @@ async function tmdb(path, params, signal) {
   const j = await r.json(); cache.set(u.href, j); return j;
 }
 async function find(query, signal) {
-  // this year's and last year's releases first, then everything else
+  // well-known films first; an exact title and a recent release each count for a little more
   const by = extra => tmdb('/search/movie', { query, language: 'zh-CN', include_adult: 'false', ...extra }, signal).then(r => r.results);
   const [now, last, any] = await Promise.all([by({ primary_release_year: YEAR }), by({ primary_release_year: YEAR - 1 }), by({})]);
-  const list = [...new Map([...now.slice(0, 3), ...last.slice(0, 3), ...any].map(m => [m.id, m])).values()].slice(0, 9);
+  const plainText = s => String(s || '').normalize('NFKD').replace(/[\p{M}\p{P}\s]+/gu, '').toLowerCase(), want = plainText(query);
+  const weight = m => Math.log10((m.vote_count || 0) + 1) + ([m.title, m.original_title].some(t => plainText(t) === want) ? 1.2 : 0) + (+(m.release_date || '').slice(0, 4) >= YEAR - 1 ? .6 : 0);
+  const list = [...new Map([...any, ...now, ...last].map(m => [m.id, m])).values()].map((m, i) => [weight(m) - i * .02, m]).sort((a, b) => b[0] - a[0]).slice(0, 9).map(x => x[1]);
   return Promise.all(list.map(async m => {
     const d = await tmdb('/movie/' + m.id, { language: 'en-US', append_to_response: 'credits' }, signal);
     const chinese = ['zh', 'cn'].includes(d.original_language), orig = d.original_title;

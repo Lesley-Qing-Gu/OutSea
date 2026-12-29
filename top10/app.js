@@ -140,13 +140,15 @@ async function tmdb(path, params, signal) {
 async function find(query, signal) {
   // well-known films first; an exact title and a recent release each count for a little more
   const by = extra => tmdb('/search/movie', { query, language: 'zh-CN', include_adult: 'false', ...extra }, signal).then(r => r.results);
-  const [now, last, any] = await Promise.all([by({ primary_release_year: YEAR }), by({ primary_release_year: YEAR - 1 }), by({})]);
+  const [en, now, last, any] = await Promise.all([by({ language: 'en-US' }).then(r => r.map(m => ({ ...m, en: true }))), by({ primary_release_year: YEAR }), by({ primary_release_year: YEAR - 1 }), by({})]);
   const plainText = s => String(s || '').normalize('NFKD').replace(/[\p{M}\p{P}\s]+/gu, '').toLowerCase(), want = plainText(query);
-  const weight = m => Math.log10((m.vote_count || 0) + 1) + ([m.title, m.original_title].some(t => plainText(t) === want) ? 1.2 : 0) + (+(m.release_date || '').slice(0, 4) >= YEAR - 1 ? .6 : 0);
-  const list = [...new Map([...any, ...now, ...last].map(m => [m.id, m])).values()].map((m, i) => [weight(m) - i * .02, m]).sort((a, b) => b[0] - a[0]).slice(0, 9).map(x => x[1]);
+  const enTitle = new Map(en.map(m => [m.id, m.title])); // films known by their English or romanised name
+  const weight = m => Math.log10((m.vote_count || 0) + 1) + ([m.title, m.original_title, enTitle.get(m.id)].some(t => plainText(t) === want) ? 1.2 : 0) + (+(m.release_date || '').slice(0, 4) >= YEAR - 1 ? .6 : 0);
+  const list = [...new Map([...en, ...any, ...now, ...last].map(m => [m.id, m])).values()].map((m, i) => [weight(m) - i * .02, m]).sort((a, b) => b[0] - a[0]).slice(0, 9).map(x => x[1]);
   return Promise.all(list.map(async m => {
-    const d = await tmdb('/movie/' + m.id, { language: 'en-US', append_to_response: 'credits' }, signal);
+    const d = await tmdb('/movie/' + m.id, { language: 'en-US', append_to_response: m.en ? 'credits,translations' : 'credits' }, signal);
     const chinese = ['zh', 'cn'].includes(d.original_language), orig = d.original_title;
+    if (m.en) m = { ...m, title: ['CN', 'SG', 'TW', 'HK'].map(c => d.translations?.translations.find(t => t.iso_639_1 === 'zh' && t.iso_3166_1 === c)?.data.title).find(Boolean) || m.title };
     const titleZh = CJK.test(m.title) && (chinese || m.title !== orig) ? m.title : chinese ? orig : '';
     return { key: 't' + m.id, tmdbId: m.id, title: d.title || orig, titleZh, originalTitle: orig, year: +(d.release_date || '').slice(0, 4) || null,
       director: (d.credits?.crew || []).filter(c => c.job === 'Director').map(c => c.name).join(' & ').slice(0, 200), poster: m.poster_path || '' };

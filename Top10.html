@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026听众十佳 — 离岸 OutSea</title>
+<meta name="theme-color" content="#0b4f9a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="top10/dotsong.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="top10/top10.css?v=9">
+<style>
+.due{font-size:16px;margin-top:6px}
+li{position:relative}
+.new,.pickup{display:block;width:100%;color:inherit}
+.f .cv{cursor:grab}.lock .f .cv{cursor:default}
+.hold{position:absolute;z-index:2;left:0;top:0;width:100%;height:14%;touch-action:none;cursor:grab}
+.lock .hold{display:none}
+@media(hover:hover){.new .cv{transition:transform .2s}.new:hover .cv{transform:scale(1.03)}}
+.x{position:absolute;z-index:3;right:-10px;top:-10px;width:30px;height:30px;background:#fff;color:var(--blue);display:grid;place-items:center;opacity:0}
+.x:after{content:"";position:absolute;inset:-7px}.x svg{width:12px;height:12px;fill:currentColor}
+li:hover>.x,.x:focus-visible{opacity:1}@media(hover:none){.x{opacity:1;right:-7px;top:-7px}}
+/* sits in the gap between two covers */
+.tie{position:absolute;z-index:3;left:-28px;top:0;bottom:0;width:28px;display:grid;place-items:center}
+.tie span{width:22px;padding:7px 0;font-size:15px;line-height:1.15;color:#fff;background:rgba(20,63,220,.75)}
+.tie[aria-pressed=true]{background:#fff}.tie[aria-pressed=true] span{background:none;color:var(--blue)}
+@media(hover:hover){.tie:hover span{background:var(--green);color:var(--blue)}}
+.drag{opacity:.3}.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:12px 12px 0 rgba(6,30,90,.4)}
+.ins{position:absolute;width:8px;background:#fff;z-index:6;pointer-events:none}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.sign{margin:72px auto 0;display:grid;justify-items:center;gap:24px}
+.field{width:min(100%,380px);height:54px;background:none;border:0;border-bottom:3px solid #fff;padding:0;font-size:24px;text-align:center}
+.field::placeholder{color:#fff;opacity:.85}.field:focus{outline:0;border-color:var(--green)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.msg{font-size:18px}.msg:empty{display:none}
+#find{width:min(94vw,520px);margin-top:min(9vh,80px)}
+.box{background:var(--blue);text-align:left}
+.bar{display:block;position:relative}.bar .st{position:static;height:auto}
+.sq{position:relative;background:#fff;color:var(--blue)}
+.sq input{width:100%;height:64px;border:0;background:none;padding:0 60px 0 20px;font-size:22px}.sq input:focus{outline:0}.sq input::placeholder{color:var(--blue);opacity:.65}
+.sq button{position:absolute;right:0;top:0;width:60px;height:64px;display:grid;place-items:center}.sq button svg{width:16px;height:16px;fill:currentColor}
+#res{max-height:min(56vh,520px);overflow:auto;background:#fff;color:var(--blue);border-top:3px solid var(--blue)}#res:empty{display:none}
+.opt{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;width:100%;text-align:left;padding:9px 20px}
+.opt.on{background:var(--green)}.opt[disabled]{opacity:.4;cursor:default}
+.opt img,.opt i{width:48px;height:72px;object-fit:cover;background:var(--blue);display:block}
+.opt b{display:block;font-weight:400;font-size:20px;line-height:1.25}.opt span{display:block;font-size:15px;line-height:1.4}
+.note{padding:18px 20px;font-size:18px}.opt.man{grid-template-columns:1fr;min-height:58px;border-top:3px solid var(--blue)}
+.manual{padding:20px;display:grid;gap:12px}.manual input{height:50px;border:3px solid var(--blue);background:#fff;padding:0 14px;width:100%;font-size:18px}
+.manual input::placeholder{color:var(--blue);opacity:.65}.manual div{display:grid;grid-template-columns:1fr 110px;gap:12px}.manual .btn{background:var(--blue);color:#fff}
+.dlg{background:var(--blue);padding:32px;display:grid;gap:26px;width:min(92vw,460px)}.dlg p{font-size:24px;line-height:1.4}.two{display:flex;justify-content:center;gap:12px}.two .btn{min-width:0;flex:1}
+#shot{width:min(92vw,480px)}#shot img{display:block;width:100%;max-height:76vh;object-fit:contain}#shot .two{margin-top:12px}
+@media(min-width:961px){#men{grid-template-columns:repeat(3,calc((100% - 112px)/5));justify-content:center}}
+@media(max-width:620px){.tie{left:-16px;width:18px}.tie span{width:18px;font-size:13px}.hold{height:30%}.sign{margin-top:48px}.acts{width:100%;display:grid}}
+@media(prefers-reduced-motion:no-preference){.fresh .art canvas{animation:wash .6s steps(8)}@keyframes wash{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true"><video id="v" muted loop playsinline></video></div>
+<main class="wrap" id="app">
+  <header class="top"><a href="./"><img src="giflogo.gif" alt="离岸 OutSea" width="480" height="480"></a><div><h1>2026听众十佳</h1><p class="due" id="due"></p></div></header>
+  <div id="lists">
+    <ol class="grid" id="top" aria-label="十佳"></ol>
+    <h2 id="mh">特别提及</h2>
+    <ol class="grid" id="men" aria-label="特别提及"></ol>
+  </div>
+  <section class="sign">
+    <input class="field" id="name" maxlength="24" placeholder="你的名字（会公开）" aria-label="你的名字（会公开）" autocomplete="nickname">
+    <div class="acts"><button class="btn" id="submit"></button><button class="btn line" id="undo" hidden>放弃修改</button><button class="btn line" id="save">保存图片</button><a class="btn line" id="see" href="Top10Result.html" hidden>看结果</a></div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+  <p class="tmdb">This product uses the <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> API but is not endorsed or certified by TMDB.</p>
+</main>
+<dialog id="find" aria-label="搜索片名"><div class="box"><div class="bar" id="bar"></div>
+  <div class="sq"><input id="q" placeholder="搜索片名" aria-label="搜索片名" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res"><button data-close aria-label="关闭"><svg viewBox="0 0 6 6"><path d="M0 0h1v1H0zM5 0h1v1H5zM1 1h1v1H1zM4 1h1v1H4zM2 2h2v2H2zM1 4h1v1H1zM4 4h1v1H4zM0 5h1v1H0zM5 5h1v1H5z"/></svg></button></div>
+  <div id="res"></div></div></dialog>
+<dialog id="ask"><div class="dlg"><p id="askp"></p><div class="two"><button class="btn line" data-close>再看看</button><button class="btn" id="go">提交</button></div></div></dialog>
+<dialog id="shot"><img alt="我的十佳" id="pic"><div class="two"><button class="btn line" data-close>关闭</button><button class="btn" id="dl">保存</button></div></dialog>
+<script type="module" src="top10/app.js?v=10"></script>
+</body>
+</html>

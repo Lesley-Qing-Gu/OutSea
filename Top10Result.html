@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026听众十佳结果</title>
+<meta name="theme-color" content="#0b4f9a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="top10/dotsong.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="top10/top10.css?v=9">
+<style>
+h1{font-size:43px;line-height:1.3}h1 a{text-decoration:none}#n{font-size:18px;margin-top:10px}@media(max-width:620px){h1{font-size:34px}}#msg{font-size:22px;display:grid;justify-items:center;gap:24px}
+.sc{font-size:20px;line-height:1.3}
+#rest,#all{grid-template-columns:repeat(7,minmax(0,1fr));gap:30px 20px}#rest .cap{font-size:13px;margin-top:9px}#rest .sc{font-size:16px}
+.who{display:block;width:100%}@media(hover:hover){.who .cv{transition:transform .2s}.who:hover .cv{transform:scale(1.03)}}
+.more{margin-top:36px}
+#one{width:min(96vw,1080px);max-height:92vh;overflow:auto;background:linear-gradient(rgba(6,52,120,.45),rgba(6,52,120,.45)),#0b4f9a url(top10/sea.jpg) center/cover;padding:36px 32px 40px;position:relative}
+#one h3{font-weight:400;font-size:34px;line-height:1.2;margin:0 48px 28px;overflow-wrap:anywhere}#one .grid{gap:24px 20px}#one .grid+.grid{margin-top:24px}
+#one>button{position:absolute;right:16px;top:16px;width:44px;height:44px;display:grid;place-items:center}#one>button svg{width:18px;fill:#fff}
+@media(max-width:960px){#rest,#all{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){#rest,#all{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}#one{padding:24px 16px}#one h3{font-size:26px}#one .grid{grid-template-columns:1fr 1fr;gap:16px 12px}}
+</style>
+</head>
+<body>
+<div class="sea" aria-hidden="true"><video id="v" muted loop playsinline></video></div>
+<main class="wrap">
+  <header class="top"><div><h1><a href="./">离岸OutSea<br>2026听众十佳</a></h1><p id="n"></p></div></header>
+  <div id="msg" role="status" hidden></div>
+  <ol class="grid" id="top" aria-label="前十名"></ol>
+  <h2 id="rh" hidden>十名之后</h2>
+  <ol class="grid" id="rest"></ol><button class="btn line more" id="mr" hidden>更多</button>
+  <h2 id="ah" hidden>每位听众的十佳</h2>
+  <ul class="grid" id="all"></ul><button class="btn line more" id="ma" hidden>更多</button>
+  <p class="tmdb">This product uses the <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> API but is not endorsed or certified by TMDB.</p>
+</main>
+<dialog id="one"></dialog>
+<script type="module" src="top10/result.js?v=10"></script>
+</body>
+</html>

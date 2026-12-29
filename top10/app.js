@@ -1,4 +1,4 @@
-import { YEAR, DEADLINE, TMDB_KEY, COLLECTION, firebaseConfig, closed, dueText } from './config.js';
+import { YEAR, DEADLINE, TMDB_KEY, COLLECTION, firebaseConfig, closed, dueText } from './config.js?v=13';
 import { ground, tag, MORE, FONT, esc, names, cover, strip, fill, art, posterPath, copy as stamp, drawCover, sea } from './cover.js?v=10';
 
 const $ = id => document.getElementById(id);

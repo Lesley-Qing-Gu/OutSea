@@ -1,4 +1,4 @@
-import { YEAR, TMDB_KEY, COLLECTION, firebaseConfig, closed } from './config.js';
+import { YEAR, TMDB_KEY, COLLECTION, firebaseConfig, closed } from './config.js?v=13';
 import { ground, tag, MORE, SAND, esc, names, cover, fill, sea } from './cover.js?v=10';
 import { tally, forVoter } from './scoring.js';
 
